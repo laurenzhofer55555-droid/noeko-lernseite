@@ -80,6 +80,7 @@
           <ul>${c.merk.map(m => `<li>${m}</li>`).join("")}</ul>
         </section>
       </div>
+      ${mindHtml(c)}
       <section class="fragen">
         <div class="fkopf"><h2>Fragen</h2><p id="stand"></p></div>
         <ol>${c.fragen.map((f, i) => `<li><label><input type="checkbox" data-q="${c.id}-${i}"${done[c.id + "-" + i] ? " checked" : ""}><span class="box"></span><span class="ft">${f}</span></label></li>`).join("")}</ol>
@@ -91,9 +92,45 @@
       </nav>`;
 
     drawChart(c);
+    drawMind();
     stand();
     markNav();
     window.scrollTo(0, 0);
+  }
+
+  function mindHtml(c) {
+    const a = (window.MINDMAP || {})[c.nr];
+    if (!a) return "";
+    const half = Math.ceil(a.length / 2);
+    const ast = (x, i) => `<div class="mm-ast a${i % 5}" data-a="${i}"><h3>${x.t}</h3>${(x.f || []).map(f => `<code class="mm-f">${f}</code>`).join("")}${x.p && x.p.length ? `<ul>${x.p.map(p => `<li>${p}</li>`).join("")}</ul>` : ""}</div>`;
+    return `<section class="mind" aria-label="Mindmap">
+        <h2>Mindmap</h2>
+        <div class="mm" id="mm">
+          <svg class="mm-lines" aria-hidden="true"></svg>
+          <div class="mm-col mm-l">${a.slice(0, half).map((x, i) => ast(x, i)).join("")}</div>
+          <div class="mm-mitte"><span>${c.title}</span></div>
+          <div class="mm-col mm-r">${a.slice(half).map((x, i) => ast(x, i + half)).join("")}</div>
+        </div>
+      </section>`;
+  }
+
+  function drawMind() {
+    const box = $("#mm");
+    if (!box) return;
+    const svg = $(".mm-lines", box), mid = $(".mm-mitte", box);
+    const b = box.getBoundingClientRect(), m = mid.getBoundingClientRect();
+    svg.setAttribute("viewBox", `0 0 ${b.width} ${b.height}`);
+    svg.setAttribute("width", b.width);
+    svg.setAttribute("height", b.height);
+    let d = "";
+    box.querySelectorAll(".mm-ast").forEach(el => {
+      const r = el.getBoundingClientRect(), links = r.right <= m.left + 1;
+      const x1 = (links ? m.left : m.right) - b.left, y1 = m.top + m.height / 2 - b.top;
+      const x2 = (links ? r.right : r.left) - b.left, y2 = r.top + Math.min(22, r.height / 2) - b.top;
+      const k = (x2 - x1) * 0.5;
+      d += `<path class="mm-p a${el.dataset.a % 5}" d="M${x1},${y1} C${x1 + k},${y1} ${x2 - k},${y2} ${x2},${y2}"/>`;
+    });
+    svg.innerHTML = d;
   }
 
   function stand() {
@@ -125,6 +162,13 @@
 
   function route() {
     const h = location.hash.replace("#", "");
+    if ((h === "" || h === "start") && window.renderStart) {
+      idx = -1;
+      window.renderStart(main);
+      markNav();
+      $("#side").classList.remove("offen");
+      return;
+    }
     const i = K.findIndex(c => c.id === h);
     idx = i >= 0 ? i : 0;
     render();
@@ -140,5 +184,7 @@
   $("#menue").addEventListener("click", () => $("#side").classList.toggle("offen"));
   buildNav();
   window.addEventListener("hashchange", route);
+  window.addEventListener("resize", drawMind);
+  if (document.fonts) document.fonts.ready.then(drawMind);
   route();
 })();

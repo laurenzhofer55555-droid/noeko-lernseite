@@ -230,7 +230,7 @@ window.KAPITEL=[
    "Warum führt vollkommene Preisdiskriminierung zu keinem Wohlfahrtsverlust?"
   ],
   "pdf": null,
-  "audio": null
+  "audio": "audio/vl11.m4a"
  },
  {
   "id": "vl12",
@@ -251,7 +251,7 @@ window.KAPITEL=[
    "Wie funktioniert Tit for Tat und warum stabilisiert es Kollusion?"
   ],
   "pdf": null,
-  "audio": null
+  "audio": "audio/vl12.m4a"
  },
  {
   "id": "vl13",
@@ -272,7 +272,7 @@ window.KAPITEL=[
    "Wann ist Werbung gesellschaftlich nützlich?"
   ],
   "pdf": null,
-  "audio": null
+  "audio": "audio/vl13.m4a"
  },
  {
   "id": "vl14",
@@ -293,7 +293,7 @@ window.KAPITEL=[
    "Warum werden Zölle trotz Wohlfahrtsverlusts eingeführt?"
   ],
   "pdf": null,
-  "audio": null
+  "audio": "audio/vl14.m4a"
  },
  {
   "id": "vl15",
@@ -316,7 +316,7 @@ window.KAPITEL=[
    "Wie hoch sollte die Pigou-Steuer sein, wenn die externen Grenzkosten 30 Euro je Einheit betragen?"
   ],
   "pdf": null,
-  "audio": null
+  "audio": "audio/vl15.m4a"
  },
  {
   "id": "vl16",
@@ -337,7 +337,7 @@ window.KAPITEL=[
    "Warum ist ein temporäres Monopol bei Informationsgütern sinnvoll?"
   ],
   "pdf": null,
-  "audio": null
+  "audio": "audio/vl16.m4a"
  },
  {
   "id": "vl17",
@@ -359,7 +359,7 @@ window.KAPITEL=[
    "Warum ist ein reales Maß aussagekräftiger als ein nominales?"
   ],
   "pdf": null,
-  "audio": null
+  "audio": "audio/vl17.m4a"
  },
  {
   "id": "vl18",
@@ -381,7 +381,7 @@ window.KAPITEL=[
    "Warum übertreiben Querschnittsdaten die Ungleichheit?"
   ],
   "pdf": null,
-  "audio": null
+  "audio": "audio/vl18.m4a"
  },
  {
   "id": "vl19",
@@ -402,7 +402,7 @@ window.KAPITEL=[
    "Warum zählen Zwischenprodukte nicht zum BIP?"
   ],
   "pdf": null,
-  "audio": null
+  "audio": "audio/vl19.m4a"
  },
  {
   "id": "vl20",
@@ -423,7 +423,7 @@ window.KAPITEL=[
    "Welche Rolle spielen Eigentumsrechte für das Wachstum?"
   ],
   "pdf": null,
-  "audio": null
+  "audio": "audio/vl20.m4a"
  },
  {
   "id": "vl21",
@@ -444,7 +444,7 @@ window.KAPITEL=[
    "Wie kam es 2008 zur Finanzkrise?"
   ],
   "pdf": null,
-  "audio": null
+  "audio": "audio/vl21.m4a"
  },
  {
   "id": "vl22",
@@ -465,7 +465,7 @@ window.KAPITEL=[
    "Warum ist Stagflation ein Dilemma für die Politik?"
   ],
   "pdf": null,
-  "audio": null
+  "audio": "audio/vl22.m4a"
  },
  {
   "id": "vl23",

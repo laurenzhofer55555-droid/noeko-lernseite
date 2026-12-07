@@ -123,6 +123,35 @@ input[type=range] { width: 100%; accent-color: var(--d); height: 28px; }
 .merk ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .merk li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
 
+/* Mindmap */
+.mind { margin-top: 40px; }
+.mm { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 20px 56px; align-items: center; }
+.mm-lines { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.mm-p { fill: none; stroke-width: 2; stroke-linecap: round; opacity: .7; }
+.mm-col { display: grid; gap: 16px; position: relative; }
+.mm-mitte { position: relative; display: grid; place-items: center; }
+.mm-mitte span { display: block; max-width: 250px; padding: 16px 22px; border-radius: 999px; background: var(--ink); color: var(--paper); font: 600 16px/1.25 var(--serif); text-align: center; hyphens: manual; overflow-wrap: break-word; }
+.mm-ast { position: relative; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 10px; padding: 12px 16px 12px 14px; }
+.mm-ast h3 { margin: 0 0 4px; font: 600 16px/1.3 var(--serif); color: var(--c); }
+.mm-f { display: block; margin: 2px 0 0; font: 12.5px/1.45 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--ink); overflow-wrap: anywhere; }
+.mm-ast ul { margin: 8px 0 0; padding: 0; list-style: none; }
+.mm-ast li { position: relative; padding-left: 14px; font-size: 14.5px; line-height: 1.45; }
+.mm-ast li + li { margin-top: 2px; }
+.mm-ast li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--c); }
+.a0 { --c: var(--d); } .a1 { --c: var(--s); } .a2 { --c: var(--g); } .a3 { --c: #9a6f00; } .a4 { --c: var(--soft); }
+@media (prefers-color-scheme: dark) { .a3 { --c: var(--a); } }
+.mm-p.a0 { stroke: var(--d); } .mm-p.a1 { stroke: var(--s); } .mm-p.a2 { stroke: var(--g); } .mm-p.a3 { stroke: var(--a); } .mm-p.a4 { stroke: var(--x); }
+.mm-l .mm-ast { border-left-width: 1px; border-right: 4px solid var(--c); padding: 12px 14px 12px 16px; }
+@media (max-width: 960px) {
+  .mm { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-left: 18px; }
+  .mm::before { content: ""; position: absolute; left: 4px; top: 24px; bottom: 24px; width: 2px; background: var(--line); }
+  .mm-lines { display: none; }
+  .mm-mitte { order: -1; place-items: start; margin-left: -18px; }
+  .mm-mitte span { max-width: none; border-radius: 10px; }
+  .mm-l .mm-ast { border-right-width: 1px; border-left-width: 4px; padding: 12px 16px 12px 14px; }
+  .mm-ast::before { content: ""; position: absolute; left: -15px; top: 20px; width: 14px; height: 2px; background: var(--line); }
+}
+
 /* Fragen */
 .fragen { margin-top: 40px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 24px 28px 20px; }
 .fkopf { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
@@ -163,4 +192,47 @@ input:checked ~ .ft { color: var(--soft); }
   .fragen { padding: 18px 16px; }
   .fragen li label { grid-template-columns: 18px 24px 1fr; gap: 10px; }
 }
+/* Startseite */
+.start-link { display: block; margin: -8px -8px 4px; padding: 8px; border-radius: 6px; font: 600 15px var(--sans); text-decoration: none; color: var(--d); }
+.start-link:hover { background: var(--grid); }
+.st-gruppen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.st-gruppe { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; }
+.st-gruppe h2 { margin-bottom: 4px; }
+.st-hint { margin: 0 0 14px; color: var(--soft); font-size: 15px; }
+.st-liste { display: grid; gap: 2px; }
+.st-kap { display: grid; grid-template-columns: 30px 1fr auto; gap: 8px; align-items: baseline; padding: 7px 10px; margin: 0 -10px; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.35; }
+.st-kap:hover { background: var(--grid); }
+.st-kap b { font-weight: 600; color: var(--soft); font-variant-numeric: tabular-nums; }
+.st-kap.st-a b { color: var(--d); }
+.st-kap em { font-style: normal; font-size: 12px; color: var(--g); font-weight: 600; }
+.st-mehr { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+.st-mehr summary { cursor: pointer; font-size: 15px; color: var(--soft); }
+.st-mehr table { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 14px; }
+.st-mehr th { text-align: left; vertical-align: top; padding: 6px 12px 6px 0; white-space: nowrap; color: var(--soft); font-weight: 600; }
+.st-mehr td { padding: 6px 0; border-top: 1px solid var(--line); font: 13px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.st-mehr tr:first-child td { border-top: 0; }
+.st-plan { margin-top: 32px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 24px 28px 20px; }
+.st-plan ol { margin: 8px 0 0; padding: 0; list-style: none; }
+.st-plan li { display: grid; grid-template-columns: 22px 90px 1fr; gap: 14px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line); }
+.st-plan time { font: 600 16px/1.6 var(--serif); font-variant-numeric: tabular-nums; }
+.st-plan time small { display: block; font: 600 12px var(--sans); color: var(--d); }
+.st-check { cursor: pointer; padding-top: 4px; }
+.st-check input { position: absolute; opacity: 0; }
+.st-check .box { margin-top: 0; }
+.st-inhalt { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.st-inhalt .st-kap { grid-template-columns: auto auto auto; margin: 0; padding: 4px 0; }
+.st-inhalt .st-kap:hover { background: none; text-decoration: underline; }
+.st-text { margin: 2px 0 0; font-size: 15px; }
+.st-heute { background: color-mix(in srgb, var(--d) 8%, var(--card)); margin: 0 -14px; padding-left: 14px !important; padding-right: 14px !important; border-radius: 8px; }
+.st-fertig .st-inhalt, .st-fertig time { opacity: .5; }
+.st-pruefung time, .st-pruefung .st-text { color: var(--s); font-weight: 600; }
+.st-verzug { margin: 8px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
+@media (max-width: 960px) {
+  .st-gruppen { grid-template-columns: minmax(0, 1fr); }
+  .st-plan { padding: 18px 16px; }
+  .st-plan li { grid-template-columns: 22px 1fr; }
+  .st-plan .st-inhalt { grid-column: 2; }
+  .st-gruppe { padding: 18px 16px; }
+}
+
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
