@@ -486,7 +486,7 @@ window.KAPITEL=[
    "Wie kann die Schuldenquote trotz Defizit sinken?"
   ],
   "pdf": null,
-  "audio": null
+  "audio": "audio/vl23.m4a"
  },
  {
   "id": "vl25",
@@ -507,7 +507,7 @@ window.KAPITEL=[
    "Warum ist Geldpolitik in der Liquiditätsfalle machtlos?"
   ],
   "pdf": null,
-  "audio": null
+  "audio": "audio/vl25.m4a"
  },
  {
   "id": "vl26",
@@ -528,7 +528,7 @@ window.KAPITEL=[
    "Warum gibt es langfristig keinen Zielkonflikt zwischen Inflation und Arbeitslosigkeit?"
   ],
   "pdf": null,
-  "audio": null
+  "audio": "audio/vl26.m4a"
  },
  {
   "id": "vl27",
@@ -550,6 +550,6 @@ window.KAPITEL=[
    "Was bedeutet rationale Erwartungen für die Wirksamkeit von Wirtschaftspolitik?"
   ],
   "pdf": null,
-  "audio": null
+  "audio": "audio/vl27.m4a"
  }
 ];
